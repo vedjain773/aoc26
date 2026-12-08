@@ -1,5 +1,5 @@
-pub mod day1;
+pub mod day2;
 
 fn main() {
-    day1::soln();
+    day2::soln_part_2();
 }
