@@ -1,5 +1,5 @@
-pub mod day10;
+pub mod day11;
 
 fn main() {
-    day10::part_2_fs::soln();
+    day11::soln();
 }

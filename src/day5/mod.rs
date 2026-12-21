@@ -12,6 +12,8 @@ enum Command {
     Bksp,
 }
 
+pub mod part_2;
+
 fn parse_cmds(str: &str) -> Vec<Command> {
     let mut commands = Vec::new();
 
@@ -108,24 +110,10 @@ fn perstr_rec(hash_set: &mut HashSet<usize>, commands: &Vec<Command>, num: usize
 }
 
 pub fn soln() {
-    const FILE_PATH: &str = "inputs/day5.txt";
+    const FILE_PATH: &str = "src/day5/input.txt";
     let content = fs::read_to_string(FILE_PATH).expect("Error while opening input file");
 
     let sum = perstr(&content);
-    println!("Sum: {sum}");
-}
-
-pub fn soln_part_2() {
-    const FILE_PATH: &str = "inputs/day5.txt";
-    let content = fs::read_to_string(FILE_PATH).expect("Error while opening input file");
-
-    let commands = parse_cmds(&content);
-
-    let mut hs: HashSet<usize> = HashSet::new();
-    perstr_rec(&mut hs, &commands, 0);
-
-    let sum: usize = hs.iter().sum();
-
     println!("Sum: {sum}");
 }
 

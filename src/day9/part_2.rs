@@ -131,7 +131,7 @@ fn solve(data: &mut Vec<Vec<char>>) {
 }
 
 pub fn soln() {
-    const FILE_PATH: &str = "inputs/day9.txt";
+    const FILE_PATH: &str = "src/day9/input.txt";
     let content = fs::read_to_string(FILE_PATH).expect("Error while opening input file");
 
     let mut data = parse(content.as_str());

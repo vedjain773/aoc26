@@ -185,5 +185,5 @@ pub fn soln() {
     let content = fs::read_to_string(FILE_PATH).expect("Error while opening input file");
 
     let data = parse(content.as_str());
-    let result = proc(&data);
+    let _result = proc(&data);
 }

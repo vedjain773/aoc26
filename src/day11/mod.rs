@@ -81,7 +81,7 @@ fn proc(insts: &[Inst], acc: &mut i64) {
 }
 
 pub fn soln() {
-    const FILE_PATH: &str = "inputs/day11.txt";
+    const FILE_PATH: &str = "src/day11/input.txt";
     let contents = fs::read_to_string(FILE_PATH).expect("Error while opening the file!");
 
     let inst_vec = parse(contents.as_str());

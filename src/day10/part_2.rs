@@ -86,7 +86,7 @@ fn proc(grid: &[Vec<char>], map: &HashMap<Point, Points>) -> usize {
 }
 
 pub fn soln() {
-    const FILE_PATH: &str = "inputs/day10.txt";
+    const FILE_PATH: &str = "src/day10/input.txt";
     let contents = fs::read_to_string(FILE_PATH).expect("Error while opening the file!");
 
     let (grid, map) = parse(contents.as_str());

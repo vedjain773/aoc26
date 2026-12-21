@@ -1,13 +1,13 @@
 use std::collections::HashSet;
 use std::fs;
 
-pub fn soln() {
-    const FILE_PATH: &str = "inputs/day3.txt";
-    let grid = fs::read_to_string(FILE_PATH).expect("Error while opening input file");
+pub mod part_2;
 
+fn proc(grid: &str) -> usize {
     let lines: Vec<_> = grid.lines().collect();
+
     let num_chars = lines[0].len();
-    let num_lines = lines.len() - 1;
+    let num_lines = lines.len();
 
     let mut num_squares = 0;
 
@@ -20,11 +20,7 @@ pub fn soln() {
                     continue;
                 }
 
-                if curr_chars[start] != '#' {
-                    continue;
-                }
-
-                if curr_chars[end] != '#' {
+                if curr_chars[start] != '#' || curr_chars[end] != '#' {
                     continue;
                 }
 
@@ -32,16 +28,12 @@ pub fn soln() {
                 let next_line_idx = i + diff;
 
                 if next_line_idx >= num_lines {
-                    break;
+                    continue;
                 }
 
                 let next_chars: Vec<_> = lines[next_line_idx].chars().collect();
 
-                if next_chars[start] != '#' {
-                    continue;
-                }
-
-                if next_chars[end] != '#' {
+                if next_chars[start] != '#' || next_chars[end] != '#' {
                     continue;
                 }
 
@@ -50,61 +42,27 @@ pub fn soln() {
         }
     }
 
-    println!("Number of squares: {num_squares}");
+    num_squares
 }
 
-// Note: calculates double the amount of squares
-pub fn soln_part_2() {
-    const FILE_PATH: &str = "inputs/day3.txt";
+pub fn soln() {
+    const FILE_PATH: &str = "src/day3/input.txt";
     let grid = fs::read_to_string(FILE_PATH).expect("Error while opening input file");
 
-    let lines: Vec<_> = grid.lines().collect();
-    let num_lines = lines.len();
+    let result = proc(grid.as_str());
+    println!("Result: {}", result);
+}
 
-    let mut num_squares = 0;
-    let mut tree_pos = Vec::new();
-    let mut tree_pos_hash = HashSet::new();
+#[cfg(test)]
+mod tests {
+    use super::*;
 
-    for i in 0..num_lines {
-        let char_iter = lines[i].chars().enumerate();
+    #[test]
+    fn test_1() {
+        const FILE_PATH: &str = "src/day3/test.txt";
+        let grid = fs::read_to_string(FILE_PATH).expect("Error while opening input file");
 
-        for (idx, char) in char_iter {
-            if char == '#' {
-                tree_pos.push((i as i32, idx as i32));
-                tree_pos_hash.insert((i as i32, idx as i32));
-            }
-        }
+        let result = proc(grid.as_str());
+        assert_eq!(result, 5);
     }
-
-    let num_trees = tree_pos.len();
-
-    for i in 0..num_trees {
-        let (p1_x, p1_y) = tree_pos[i];
-
-        for j in i..num_trees {
-            let (p2_x, p2_y) = tree_pos[j];
-
-            if p2_x < p1_x && p2_y < p1_y {
-                continue;
-            }
-
-            if p2_x == p1_x && p2_y == p1_y {
-                continue;
-            }
-
-            let diff = (p2_x - p1_x, p2_y - p1_y);
-            let rot = (-diff.1, diff.0);
-
-            let p3 = (p1_x + rot.0, p1_y + rot.1);
-            let p4 = (p2_x + rot.0, p2_y + rot.1);
-
-            if !tree_pos_hash.contains(&p3) || !tree_pos_hash.contains(&p4) {
-                continue;
-            }
-
-            num_squares += 1;
-        }
-    }
-
-    println!("Number of squares: {num_squares}");
 }

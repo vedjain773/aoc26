@@ -175,7 +175,7 @@ fn render(grid: &[Vec<char>]) -> String {
 }
 
 pub fn soln() {
-    const FILE_PATH: &str = "inputs/day9.txt";
+    const FILE_PATH: &str = "src/day9/input.txt";
     let content = fs::read_to_string(FILE_PATH).expect("Error while opening input file");
 
     let mut data = parse(content.as_str());
@@ -183,4 +183,21 @@ pub fn soln() {
     let time = get_time(&data);
 
     println!("Time taken: {time}");
+}
+
+#[cfg(test)]
+mod test {
+    use super::*;
+
+    #[test]
+    fn test_1() {
+        const FILE_PATH: &str = "src/day9/test.txt";
+        let content = fs::read_to_string(FILE_PATH).expect("Error while opening input file");
+
+        let mut data = parse(content.as_str());
+        proc(&mut data);
+        let time = get_time(&data);
+
+        assert_eq!(time, 1853455);
+    }
 }

@@ -15,7 +15,6 @@ impl Point {
 }
 
 pub mod part_2;
-pub mod part_2_fs;
 
 fn check_neighs(grid: &[Vec<char>], map: &mut HashMap<Point, Vec<Point>>, root: &Point) {
     let Point { row, col } = *root;
@@ -130,7 +129,7 @@ fn proc(grid: &[Vec<char>], map: &HashMap<Point, Vec<Point>>) -> usize {
 }
 
 pub fn soln() {
-    const FILE_PATH: &str = "inputs/day10.txt";
+    const FILE_PATH: &str = "src/day10/input.txt";
     let contents = fs::read_to_string(FILE_PATH).expect("Error while opening the file!");
 
     let (grid, map) = parse(contents.as_str());

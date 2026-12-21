@@ -1,6 +1,8 @@
 use std::collections::HashSet;
 use std::fs;
 
+pub mod part_2;
+
 fn check_all(indices: &Vec<usize>, chars: &Vec<char>, len: usize) -> bool {
     let chars_len: usize = chars.len();
 
@@ -63,7 +65,7 @@ fn perstr(str: &str) -> usize {
 }
 
 pub fn soln() {
-    const FILE_PATH: &str = "inputs/day4.txt";
+    const FILE_PATH: &str = "src/day4/input.txt";
     let content = fs::read_to_string(FILE_PATH).expect("Error while opening input file");
 
     let lines = content.lines();
@@ -71,21 +73,6 @@ pub fn soln() {
 
     lines.for_each(|line| result += perstr(line));
 
-    println!("Result: {result}");
-}
-
-pub fn soln_part_2() {
-    const FILE_PATH: &str = "inputs/day4.txt";
-    let content = fs::read_to_string(FILE_PATH).expect("Error while opening input file");
-
-    let lines: Vec<_> = content.lines().collect();
-    let mut str = String::new();
-
-    for line in lines {
-        str.push_str(line);
-    }
-
-    let result = perstr(str.as_str());
     println!("Result: {result}");
 }
 
