@@ -1,4 +1,6 @@
 use super::*;
+use std::cmp::Reverse;
+use std::collections::BinaryHeap;
 
 type Points = Vec<Point>;
 
@@ -37,32 +39,55 @@ fn get_neighbours(graph: &HashMap<Point, Points>, state: &Points) -> Vec<Points>
     result
 }
 
-fn bfs_col(graph: &HashMap<Point, Points>, root: &Points, target: &Points) -> usize {
-    let mut queue = VecDeque::new();
-    let mut visited = HashMap::new();
+fn a_star(
+    graph: &HashMap<Point, Points>,
+    start: &Points,
+    goal: &Points,
+    h: impl Fn(&Points, &Points) -> usize,
+) -> Option<usize> {
+    let mut open_set = BinaryHeap::new();
+    let mut came_from = HashMap::new();
 
-    visited.insert(root.clone(), 0 as usize);
-    queue.push_back(root.clone());
+    let mut gscore = HashMap::new();
+    gscore.insert(start.clone(), 0usize);
 
-    while !queue.is_empty() {
-        let curr = queue.pop_front().unwrap();
-        let dist = visited[&curr];
+    open_set.push(Reverse((h(start, goal), start.clone())));
 
-        if curr == *target {
-            break;
+    while let Some(Reverse((_curr_fscore, current))) = open_set.pop() {
+        if current == *goal {
+            return Some(gscore[&current]);
         }
 
-        let neighbours = get_neighbours(graph, &curr);
+        let neighbours = get_neighbours(graph, &current);
 
         for neighbour in neighbours {
-            if !visited.contains_key(&neighbour) {
-                visited.insert(neighbour.clone(), dist + 1);
-                queue.push_back(neighbour);
+            let tent_gscore = gscore[&current] + 1;
+
+            if tent_gscore < *gscore.get(&neighbour).unwrap_or(&usize::MAX) {
+                came_from.insert(neighbour.clone(), current.clone());
+                gscore.insert(neighbour.clone(), tent_gscore);
+
+                open_set.push(Reverse((
+                    tent_gscore + h(&neighbour, goal),
+                    neighbour.clone(),
+                )));
             }
         }
     }
 
-    *visited.get(target).unwrap()
+    None
+}
+
+fn heuristic(a: &Points, b: &Points) -> usize {
+    let mut total = 0;
+    let iter = zip(a, b);
+
+    for (a_pt, b_pt) in iter {
+        let local_dist = a_pt.row.abs_diff(b_pt.row) + a_pt.col.abs_diff(b_pt.col);
+        total = std::cmp::max(total, local_dist);
+    }
+
+    total
 }
 
 fn proc(grid: &[Vec<char>], map: &HashMap<Point, Points>) -> usize {
@@ -82,7 +107,7 @@ fn proc(grid: &[Vec<char>], map: &HashMap<Point, Points>) -> usize {
         }
     }
 
-    bfs_col(map, &robots, &shelters)
+    a_star(map, &robots, &shelters, heuristic).unwrap_or(0 as usize)
 }
 
 pub fn soln() {
